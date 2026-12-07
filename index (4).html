@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanka Games</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #090817;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #17102e;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #853cff;
+}
+
+.logo {
+  color: #bd83ff;
+  font-size: 30px;
+  font-weight: bold;
+  text-shadow: 0 0 15px #853cff;
+}
+
+header p {
+  color: #ccc;
+  margin-bottom: 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  background: #100c20;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: #251743;
+}
+
+nav a:hover {
+  background: #7535c9;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(135deg, #25104c, #100c20);
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.hero p {
+  color: #ddd;
+}
+
+.search-area {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+#search {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #8b45e8;
+  border-radius: 12px;
+  background: #17122a;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 10px;
+}
+
+.categories button {
+  border: 1px solid #8b45e8;
+  background: #201438;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+  background: #853cff;
+}
+
+.section-title {
+  text-align: center;
+  margin: 30px 10px 20px;
+  color: #c99aff;
+  font-size: 27px;
+}
+
+.games {
+  width: min(1150px, 94%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  padding-bottom: 35px;
+}
+
+.game {
+  background: #17122a;
+  border: 1px solid #38245b;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.game:hover {
+  transform: translateY(-5px);
+  border-color: #a45cff;
+  box-shadow: 0 0 18px #8138cc55;
+}
+
+.cover {
+  height: 155px;
+  background: linear-gradient(135deg, #51219a, #17102e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  padding: 15px;
+}
+
+.info h3 {
+  margin: 0 0 10px;
+  color: #d6b5ff;
+}
+
+.info p {
+  color: #ccc;
+  min-height: 38px;
+  line-height: 1.4;
+}
+
+.play-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #873de0;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.play-button:hover {
+  background: #a65cff;
+}
+
+.coming {
+  background: #444;
+  cursor: not-allowed;
+}
+
+#gamePanel {
+  display: none;
+  width: min(1100px, 94%);
+  margin: 25px auto;
+  padding: 15px;
+  background: #17122a;
+  border: 2px solid #853cff;
+  border-radius: 14px;
+}
+
+#gamePanel h2 {
+  color: #c99aff;
+  text-align: center;
+}
+
+#gameFrame {
+  width: 100%;
+  height: 560px;
+  border: none;
+  border-radius: 10px;
+  background: black;
+}
+
+.close-button {
+  display: block;
+  margin: 12px auto;
+  padding: 11px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #a32950;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  background: #100c20;
+  color: #aaa;
+  margin-top: 30px;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  color: #ccc;
+  padding: 30px;
+}
+
+@media(max-width:600px) {
+  .logo {
+    font-size: 25px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cover {
+    height: 115px;
+    font-size: 48px;
+  }
+
+  .info {
+    padding: 11px;
+  }
+
+  .info h3 {
+    font-size: 15px;
+  }
+
+  .info p {
+    font-size: 13px;
+  }
+
+  .play-button {
+    font-size: 13px;
+    padding: 10px 5px;
+  }
+
+  #gameFrame {
+    height: 430px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 KANKA GAMES</div>
+  <p>Ücretsiz oyun platformun!</p>
+</header>
+
+<nav>
+  <a href="#anasayfa">Ana Sayfa</a>
+  <a href="#oyunlar">Oyunlar</a>
+</nav>
+
+<section class="hero" id="anasayfa">
+  <h1>Oyun Dünyasına Hoş Geldin!</h1>
+  <p>En sevdiğin oyunları Kanka Games'te keşfet.</p>
+</section>
+
+<div class="search-area">
+  <input
+    type="text"
+    id="search"
+    placeholder="🔎 Oyun ara..."
+    oninput="filterGames()"
+  >
+</div>
+
+<div class="categories">
+  <button class="active" onclick="setCategory('all',this)">Tümü</button>
+  <button onclick="setCategory('action',this)">Aksiyon</button>
+  <button onclick="setCategory('adventure',this)">Macera</button>
+  <button onclick="setCategory('platform',this)">Platform</button>
+  <button onclick="setCategory('other',this)">Diğer</button>
+</div>
+
+<h2 class="section-title" id="oyunlar">🔥 OYUNLARIMIZ</h2>
+
+<section class="games" id="games">
+
+  <div class="game" data-name="ilk çağ kabileler savaşı" data-category="action adventure">
+    <div class="cover">
+      <img src="ilk-cag-kapak.jpg" alt="İlk Çağ Kabileler Savaşı"
+           onerror="this.style.display='none';this.parentElement.textContent='⚔️'">
+    </div>
+    <div class="info">
+      <h3>İlk Çağ Kabileler Savaşı</h3>
+      <p>Kabilelerin savaşına katıl!</p>
+      <a class="play-button" href="oyun.html">▶️ OYNA</a>
+    </div>
+  </div>
+
+  <div class="game" data-name="zombi hayatta kalma" data-category="action adventure">
+    <div class="cover">
+      <img src="zombi-kapak.jpg" alt="Zombi Hayatta Kalma"
+           onerror="this.style.display='none';this.parentElement.textContent='🧟'">
+    </div>
+    <div class="info">
+      <h3>Zombi Hayatta Kalma</h3>
+      <p>Zombilere karşı hayatta kal!</p>
+      <button class="play-button coming" disabled>YAKINDA</button>
+    </div>
+  </div>
+
+  <div class="game" data-name="geometry dash kanka edition" data-category="platform">
+    <div class="cover">🔷</div>
+    <div class="info">
+      <h3>Geometry Dash: Kanka Edition</h3>
+      <p>Zıpla, dikenlerden kaç ve rekorunu kır!</p>
+      <a class="play-button" href="geometry.html">▶️ OYNA</a>
+    </div>
+  </div>
+
+  <div class="game" data-name="red ball 4" data-category="platform adventure">
+    <div class="cover">🔴</div>
+    <div class="info">
+      <h3>Red Ball 4</h3>
+      <p>Kırmızı top ile maceraya başla!</p>
+      <button class="play-button" onclick="openGame('https://www.miniplay.com/embed/red-ball-4','Red Ball 4')">
+        ▶️ OYNA
+      </button>
+    </div>
+  </div>
+<div class="game" data-name="kanka football career 3d" data-category="sports">
+  <div class="cover">⚽</div>
+  <div class="info">
+    <h3>Kanka Football Career 3D</h3>
+    <p>Futbolcu ol, takımlara transfer ol ve kariyerini yükselt!</p>
+    <button class="play-button"
+      onclick="location.href='futbol-kariyer.html'">
+      ▶️ OYNA
+    </button>
+  </div>
+</div>
+  <div class="game" data-name="stick war" data-category="action">
+    <div class="cover">⚔️</div>
+    <div class="info">
+      <h3>Stick War</h3>
+      <p>Ordunu kur ve savaş!</p>
+      <button class="play-button" onclick="openGame('https://stickwar.org/','Stick War')">
+        ▶️ OYNA
+      </button>
+    </div>
+  </div>
+
+  <div class="game" data-name="minecraft java edition" data-category="adventure">
+    <div class="cover">⛏️</div>
+    <div class="info">
+      <h3>Minecraft Java Edition</h3>
+      <p>Kendi dünyanı keşfet!</p>
+      <a class="play-button" href="https://www.minecraft.net/download" target="_blank" rel="noopener">
+        ▶️ İNDİR
+      </a>
+    </div>
+  </div>
+
+  <div class="game" data-name="gta 5 enhanced" data-category="action adventure">
+    <div class="cover">🚗</div>
+    <div class="info">
+      <h3>GTA 5 Enhanced</h3>
+      <p>Los Santos dünyasına gir!</p>
+      <a class="play-button" href="https://store.rockstargames.com/game/buy-grand-theft-auto-v" target="_blank" rel="noopener">
+        ▶️ OYUN SAYFASI
+      </a>
+    </div>
+  </div>
+
+  <div class="game" data-name="gta san andreas" data-category="action adventure">
+    <div class="cover">🌴</div>
+    <div class="info">
+      <h3>GTA San Andreas</h3>
+      <p>San Andreas sokaklarını keşfet!</p>
+      <a class="play-button" href="https://store.steampowered.com/app/12120/Grand_Theft_Auto_San_Andreas/" target="_blank" rel="noopener">
+        ▶️ OYUN SAYFASI
+      </a>
+    </div>
+  </div>
+  
+
+<div class="no-results" id="noResults">
+  Aradığın oyun bulunamadı.
+</div>
+
+<section id="gamePanel">
+  <h2 id="gameTitle">Oyun</h2>
+  <iframe id="gameFrame"
+    src="about:blank"
+    allow="autoplay; fullscreen; gamepad"
+    allowfullscreen>
+  </iframe>
+  <button class="close-button" onclick="closeGame()">✖️ Oyunu Kapat</button>
+</section>
+
+<footer>
+  © 2026 Kanka Games
+  <p>Oyunların keyfini çıkar!</p>
+</footer>
+
+<script>
+let currentCategory = "all";
+
+function setCategory(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".categories button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  filterGames();
+}
+
+function filterGames() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const games = document.querySelectorAll(".game");
+  let visible = 0;
+
+  games.forEach(game => {
+    const name = game.dataset.name.toLowerCase();
+    const categories = game.dataset.category;
+
+    const matchesSearch = name.includes(search);
+    const matchesCategory =
+      currentCategory === "all" ||
+      categories.split(" ").includes(currentCategory);
+
+    if (matchesSearch && matchesCategory) {
+      game.style.display = "";
+      visible++;
+    } else {
+      game.style.display = "none";
+    }
+  });
+
+  document.getElementById("noResults").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+function openGame(url, title) {
+  const panel = document.getElementById("gamePanel");
+  document.getElementById("gameTitle").textContent = title;
+  document.getElementById("gameFrame").src = url;
+  panel.style.display = "block";
+
+  panel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function closeGame() {
+  document.getElementById("gameFrame").src = "about:blank";
+  document.getElementById("gamePanel").style.display = "none";
+}
+</script>
+
+</body>
+</html>
