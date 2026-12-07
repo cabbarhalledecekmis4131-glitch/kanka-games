@@ -223,7 +223,8 @@ nav a:hover {
 
 #gameFrame {
   width: 100%;
-  height: 560px;
+  height: min(78vh, 850px);
+  min-height: 500px;
   border: none;
   border-radius: 10px;
   background: black;
@@ -293,7 +294,8 @@ footer {
   }
 
   #gameFrame {
-    height: 430px;
+    height: 75vh;
+    min-height: 420px;
   }
 }
 </style>
@@ -349,15 +351,15 @@ footer {
     </div>
   </div>
 
-  <div class="game" data-name="zombi hayatta kalma" data-category="action adventure">
+  <div class="game" data-name="zombi şehri zombi hayatta kalma" data-category="action adventure">
     <div class="cover">
-      <img src="zombi-kapak.jpg" alt="Zombi Hayatta Kalma"
+      <img src="zombi-kapak.jpg" alt="Zombi Şehri"
            onerror="this.style.display='none';this.parentElement.textContent='🧟'">
     </div>
     <div class="info">
-      <h3>Zombi Hayatta Kalma</h3>
-      <p>Zombilere karşı hayatta kal!</p>
-      <button class="play-button coming" disabled>YAKINDA</button>
+      <h3>Zombi Şehri</h3>
+      <p>Zombilerle dolu şehirde hayatta kal!</p>
+      <button class="play-button" onclick="openGame('zombi-sehri-9.html','Zombi Şehri')">▶️ OYNA</button>
     </div>
   </div>
 
